@@ -1,0 +1,77 @@
+name: matchy-mini-wallet
+
+services:
+  mongodb:
+    image: mongo:8.0.40
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      # Seule la boucle locale de Windows publie le port du conteneur.
+      - "127.0.0.1:${MONGO_HOST_PORT:-27018}:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Seul le code 94 (NotYetInitialized) justifie une initialisation.
+      # Pendant une élection, attendre le prochain contrôle sans reconfigurer rs0.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --host
+        - 127.0.0.1
+        - --eval
+        - |
+          try {
+            rs.status();
+          } catch (error) {
+            if (error.code !== 94) throw error;
+            rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongodb:27017" }] });
+          }
+          const hello = db.hello();
+          quit(hello.setName === "rs0" && hello.isWritablePrimary === true ? 0 : 1);
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+
+  backend:
+    build: ./backend
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      FRONTEND_URL: "http://localhost:${FRONTEND_PORT:-3000}"
+      MONGODB_URI: "mongodb://mongodb:27017/${MONGO_DB_NAME:-matchy_wallet_dev}?replicaSet=rs0"
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-4000}:4000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      # /ready vérifie la connexion de l’API au PRIMARY de rs0.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Fetch s’exécute dans le navigateur, qui utilise le port publié sur l’hôte.
+        NEXT_PUBLIC_API_URL: "http://localhost:${BACKEND_PORT:-4000}"
+    environment:
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+volumes:
+  mongo-data:

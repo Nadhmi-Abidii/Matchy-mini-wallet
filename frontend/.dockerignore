@@ -1,0 +1,24 @@
+# Les dépendances et la compilation sont produites sous Linux.
+node_modules
+dist
+.next
+out
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Configuration locale, caches et journaux exclus du contexte de construction.
+.env
+.env.*
+.npmrc
+.git
+.gitignore
+*.log
+logs
+tmp
+temp
+*.tmp
+*.temp
+.eslintcache
+.cache
+.DS_Store

@@ -1,0 +1,27 @@
+# Dépendances, compilation et rapports de tests
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Configuration locale. Les exemples et les fichiers de verrouillage sont partagés.
+.env
+.env.*
+!.env.example
+!package-lock.json
+
+# Journaux et fichiers temporaires
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*~
+.eslintcache
+.DS_Store
+Thumbs.db

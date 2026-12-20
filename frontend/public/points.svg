@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="160" viewBox="0 0 208 160" fill="none">
+  <defs>
+    <linearGradient id="rim" x2=".7" y2="1">
+      <stop stop-color="#fff3ad"/><stop offset=".45" stop-color="#ffcc40"/><stop offset="1" stop-color="#ff9a05"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".7" y2="1">
+      <stop stop-color="#ffac0d"/><stop offset="1" stop-color="#ffdf62"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#ffe66e"/><stop offset=".4" stop-color="#ffb10d"/><stop offset=".85" stop-color="#e48000"/><stop offset="1" stop-color="#ffac12"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".7" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#fff09f"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#f0a121" stop-opacity=".27"/><stop offset="1" stop-color="#fab93c" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M-3-23Q0-29 3-23L9-11L22-9Q29-8 24-3L14 7L16 20Q17 27 11 24L0 18L-11 24Q-17 27-16 20L-14 7L-24-3Q-29-8-22-9L-9-11Z"/>
+    <path id="shine" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11Z"/>
+    <g id="coin">
+      <rect x="-45" y="-52" width="101" height="104" rx="49" fill="url(#side)"/>
+      <path stroke="#e28000" opacity=".52" stroke-width="2" d="M21-48l9 2m0 2 9 4m-2 1 9 6m-3 1 8 6m-4 2 7 6m-5 3 6 5m-5 4 6 5m-7 4 6 5m-8 4 6 5m-9 3 5 5m-9 3 5 4m-11 3 4 4m-11 2 4 3"/>
+      <ellipse rx="48" ry="52" fill="url(#rim)" stroke="#ffd452" stroke-width="1.5"/>
+      <ellipse rx="39" ry="43" fill="url(#face)" stroke="#ffed85" stroke-width="2"/>
+      <path d="M-37 10A39 43 0 0 1 32-24" stroke="#ef9000" stroke-width="3" stroke-linecap="round"/>
+      <use href="#star" y="3" x="1" fill="#ed9407"/>
+      <use href="#star" fill="url(#light)"/>
+      <path stroke="white" opacity=".8" stroke-width="3" stroke-linecap="round" d="M-40-23Q-31-43-11-48"/>
+    </g>
+  </defs>
+  <ellipse cx="106" cy="140" rx="87" ry="12" fill="url(#shadow)"/>
+  <use href="#coin" transform="translate(144 95) rotate(26) scale(.67 .75)"/>
+  <use href="#coin" transform="translate(88 77) rotate(-17) scale(1.01 1.09)"/>
+  <use href="#shine" x="32" y="41" fill="#ffca31"/>
+  <use href="#shine" x="157" y="29" fill="#ffbe17"/>
+  <use href="#shine" transform="translate(187 63) scale(.55)" fill="#ffe184"/>
+  <use href="#shine" transform="translate(20 106) scale(.64)" fill="#ffcb35"/>
+</svg>
