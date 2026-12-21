@@ -34,7 +34,7 @@ Le lanceur temporaire vérifie que les collections sont disponibles avant de cr�
 
 ## Résultats du 20 décembre 2026
 
-[Ordinateur](etape-9-1366.png) · [Mobile](etape-9-375.png) · [Confirmation](etape-9-confirmation.png) · [Historique](etape-9-historique.png) · [Erreur de conversion](etape-9-erreur.png)
+Les captures sur ordinateur et mobile, la confirmation, l’historique et l’erreur de conversion sont conservés localement.
 
 Les captures proviennent du portefeuille de test. Celles du tableau de bord ont été prises après les essais complémentaires de recharge, d’où les 21 250 millimes et les neuf mouvements. Chaque série indépendante démarrait sur un portefeuille de test neuf.
 

@@ -2,7 +2,7 @@
 
 **But** — Permettre à une personne de consulter ses soldes, de recharger le portefeuille simulé, de convertir des millimes et d’acheter des avantages. Les montants et le journal viennent de l’API.
 
-[Capture sur ordinateur](dashboard-1366.png) · [Capture sur mobile](dashboard-375.png)
+Les captures sur ordinateur et mobile sont conservées localement.
 
 Les captures montrent des opérations temporaires effectuées sur une instance de test. Le portefeuille de développement garde ses propres soldes.
 

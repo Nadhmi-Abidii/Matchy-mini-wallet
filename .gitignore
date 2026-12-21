@@ -45,4 +45,5 @@ Test-PFE-TECH-07*.pdf
 /docs/etape-*.png
 /docs/dashboard-*.png
 
-# Les captures de livraison dans docs/screenshots/ restent visibles.
+# Conserver les captures de livraison localement, hors du dépôt Git.
+/docs/screenshots/

@@ -16,11 +16,7 @@ Pour arrêter les services depuis un autre terminal à la racine, utiliser `dock
 
 ## Aperçu et parcours
 
-![Soldes, recharge, conversion et achats sur le tableau de bord Matchy+](docs/screenshots/dashboard-desktop.png)
-
-[Version mobile](docs/screenshots/dashboard-mobile.png) · [Confirmation de BOOST](docs/screenshots/purchase-confirmation.png) · [Historique des six mouvements](docs/screenshots/transaction-history.png)
-
-Pour reproduire les captures avec un portefeuille vide, recharger **10 000** millimes, en convertir **4 000**, puis acheter **BOOST** en millimes. Passer aux points et acheter **UNLOCK**, puis **SUPER_CONNECT** pour `user-123`. Il reste **4 000 millimes et 0 point**. Les cinq opérations produisent six mouvements car la conversion enregistre un débit et un crédit.
+Pour reproduire le parcours avec un portefeuille vide, recharger **10 000** millimes, en convertir **4 000**, puis acheter **BOOST** en millimes. Passer aux points et acheter **UNLOCK**, puis **SUPER_CONNECT** pour `user-123`. Il reste **4 000 millimes et 0 point**. Les cinq opérations produisent six mouvements car la conversion enregistre un débit et un crédit.
 
 L’interface s’adapte au mobile. Elle affiche les soldes, propose un filtre par type de mouvement et indique les erreurs de saisie, les refus de paiement et les interruptions réseau.
 
