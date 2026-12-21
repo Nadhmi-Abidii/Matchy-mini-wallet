@@ -25,3 +25,24 @@ temp/
 .eslintcache
 .DS_Store
 Thumbs.db
+
+# Environnements Python, outils de développement et paramètres locaux
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+.npmrc
+*.local
+*.pem
+*.key
+
+# Sujet privé, notes de préparation et anciennes captures de travail
+Test-PFE-TECH-07*.pdf
+/docs/etape-*.md
+/docs/etapes-*.md
+/docs/etape-*.png
+/docs/dashboard-*.png
+
+# Les captures de livraison dans docs/screenshots/ restent visibles.
